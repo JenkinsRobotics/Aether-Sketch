@@ -1,4 +1,4 @@
-import { Checkbox, ColorField, FieldRow, NumberField, SelectField, Slider } from '@aether/ui';
+import { Checkbox, ColorField, FieldRow, NumberField, SelectField, Slider, InspectorSection } from '@aether/ui';
 import type { Adjustment, Layer, LayerEffects } from './document';
 
 /** A new adjustment layer changes nothing until its sliders move. */
@@ -34,7 +34,7 @@ export function LayerEffectsPanel({ layer, onChange }: { layer: Layer; onChange:
     const next = { ...l.effects, ...patch }; if (!next.blurPx) delete next.blurPx; if (!next.shadow) delete next.shadow; if (!next.glow) delete next.glow;
     return { ...l, effects: Object.keys(next).length ? next : undefined };
   });
-  return <div className="sketch-guide-settings"><strong>Layer effects · {layer.name}</strong>
+  return <InspectorSection title={`Layer effects · ${layer.name}`}>
     <FieldRow label="Blur"><Slider min={0} max={100} unit="px" value={e.blurPx ?? 0} disabled={off} ariaLabel="Layer blur" onChange={blurPx => set({ blurPx })} /></FieldRow>
     <Checkbox label="Drop shadow" checked={!!e.shadow} disabled={off} onChange={event => set({ shadow: event.target.checked ? SHADOW : undefined })} />
     {e.shadow && (shadow => <>
@@ -50,5 +50,5 @@ export function LayerEffectsPanel({ layer, onChange }: { layer: Layer; onChange:
       <FieldRow label="Colour"><ColorField value={glow.color} disabled={off} ariaLabel="Glow colour" onChange={color => set({ glow: { ...glow, color } })} /></FieldRow>
       <FieldRow label="Opacity"><Slider min={0} max={100} unit="%" value={Math.round(glow.opacity * 100)} disabled={off} ariaLabel="Glow opacity" onChange={value => set({ glow: { ...glow, opacity: value / 100 } })} /></FieldRow>
     </>)(e.glow)}
-  </div>;
+  </InspectorSection>;
 }

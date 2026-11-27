@@ -1,11 +1,11 @@
-import { Button, FieldRow, SegmentedControl, SelectField, Slider } from '@aether/ui';
+import { Button, FieldRow, SegmentedControl, SelectField, Slider, InspectorSection } from '@aether/ui';
 import type { Guides, SymmetryMode } from './guides';
 
 /** Settings for the guides switched on from the center tray. */
 export function GuidePanel({ guides, onChange }: { guides: Guides; onChange: (guides: Guides) => void }) {
   const { symmetry, perspective, curve, isometric } = guides;
   if (!guides.ruler && !guides.ellipse && !symmetry && !perspective && guides.steady === undefined && !curve && !isometric && !guides.predict) return null;
-  return <div className="sketch-guide-settings"><strong>Guides</strong>
+  return <InspectorSection title="Guides">
     {(guides.ruler || guides.ellipse) && <p className="sketch-guide-hint">Start a stroke near the {guides.ruler && guides.ellipse ? 'ruler or ellipse' : guides.ruler ? 'ruler' : 'ellipse'} and it follows the edge. Drag the handles to place it.</p>}
     {symmetry && <>
       <FieldRow label="Symmetry"><SegmentedControl ariaLabel="Symmetry mode" value={symmetry.mode} onChange={mode => onChange({ ...guides, symmetry: { ...symmetry, mode: mode as SymmetryMode } })}
@@ -30,5 +30,5 @@ export function GuidePanel({ guides, onChange }: { guides: Guides; onChange: (gu
     {guides.predict && <p className="sketch-guide-hint">Predictive stroke: when you lift the pen, a pencil or brush stroke that looks like a line, arc, circle, ellipse, triangle or box becomes that shape. Other strokes stay as drawn.</p>}
     {guides.steady !== undefined && <FieldRow label="Steady stroke"><Slider ariaLabel="Steady stroke amount" min={0} max={90} unit="%" value={Math.round(guides.steady * 100)} onChange={v => onChange({ ...guides, steady: v / 100 })} /></FieldRow>}
     <Button onClick={() => onChange({})}>Turn off all guides</Button>
-  </div>;
+  </InspectorSection>;
 }

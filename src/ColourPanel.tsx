@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ColorField, ColorWheel, FieldRow, SwatchPalette } from '@aether/ui';
+import { ColorField, ColorWheel, FieldRow, SwatchPalette, InspectorSection } from '@aether/ui';
 
 const PALETTE_KEY = 'aether-sketch.palette.v1';
 /** A starter palette: greys, then hues; empty slots save the current colour. */
@@ -11,10 +11,10 @@ const load = (): (string | null)[] => { try { const v: unknown = JSON.parse(loca
 export function ColourPanel({ value, recent, onPick }: { value: string; recent: readonly string[]; onPick: (hex: string) => void }) {
   const [palette, setPalette] = useState(load);
   const store = (index: number) => { const next = palette.map((c, i) => i === index ? value : c); setPalette(next); try { localStorage.setItem(PALETTE_KEY, JSON.stringify(next)); } catch { /* the palette still works for this visit */ } };
-  return <div className="sketch-colour-panel">
+  return <InspectorSection title="Colour">
     <ColorWheel ariaLabel="Colour" value={value} onChange={onPick} size={168} />
     <FieldRow label="Hex"><ColorField ariaLabel="Colour hex" value={value} onChange={onPick} /></FieldRow>
     <FieldRow label="Palette"><SwatchPalette ariaLabel="Colour palette" swatches={palette} current={value} onPick={onPick} onStore={store} /></FieldRow>
     {recent.length > 0 && <FieldRow label="Recent"><SwatchPalette ariaLabel="Recent colours" swatches={recent} current={value} onPick={onPick} /></FieldRow>}
-  </div>;
+  </InspectorSection>;
 }

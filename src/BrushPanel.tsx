@@ -1,4 +1,4 @@
-import { Checkbox, FieldRow, Slider } from '@aether/ui';
+import { Checkbox, FieldRow, Slider, InspectorSection } from '@aether/ui';
 import { BRUSH_PRESETS, brushOutline, type BrushPreset, type BrushStyle } from './brush';
 
 /** A sample stroke drawn with the brush itself: light at the ends, firm in the middle. */
@@ -22,8 +22,7 @@ export function BrushPanel({ style, presetID, color, onChange, pixel = false }: 
           <Preview style={b} color={color} /><span>{b.name}</span></button>)}
       </div></section>)}
     </div>
-    <div className="sketch-brush-properties" role="group" aria-label="Brush properties">
-      <strong>{BRUSH_PRESETS.find(b => b.id === presetID)?.name ?? 'Custom brush'}</strong>
+    <div className="sketch-brush-properties" role="group" aria-label="Brush properties"><InspectorSection title={BRUSH_PRESETS.find(b => b.id === presetID)?.name ?? 'Custom brush'}>
       <Preview style={style} color={color} />
       <FieldRow label="Size"><Slider ariaLabel="Brush size" min={1} max={300} unit="px" value={Math.round(style.sizePx)} onChange={sizePx => set({ sizePx })} /></FieldRow>
       <FieldRow label="Light-pressure size"><Slider ariaLabel="Size with light pressure" min={0} max={100} unit="%" value={Math.round(style.minSize * 100)} onChange={v => set({ minSize: v / 100 })} /></FieldRow>
@@ -35,6 +34,6 @@ export function BrushPanel({ style, presetID, color, onChange, pixel = false }: 
         <FieldRow label="Spacing"><Slider ariaLabel="Gap between stamps, as a share of the tip width" min={2} max={100} unit="%" value={Math.round((style.spacing ?? .1) * 100)} onChange={v => set({ spacing: v / 100 })} /></FieldRow>
         <FieldRow label="Grain"><Slider ariaLabel="Paper grain" min={0} max={100} unit="%" value={Math.round((style.grain ?? 0) * 100)} onChange={v => set({ grain: v / 100 })} /></FieldRow>
       </> : <FieldRow label="Ends"><Checkbox label="Taper" checked={style.taper} onChange={event => set({ taper: event.target.checked })} /></FieldRow>}
-    </div>
+    </InspectorSection></div>
   </div>;
 }

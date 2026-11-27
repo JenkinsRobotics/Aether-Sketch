@@ -1,4 +1,4 @@
-import { Button, Checkbox, FieldRow, NumberField, SelectField } from '@aether/ui';
+import { Button, Checkbox, FieldRow, NumberField, SelectField, InspectorSection } from '@aether/ui';
 import { pathContours, replaceContour, replacePathPoints, movePathControl, pathBounds, resizePoint, rotatePoint, transformPath, setNodeMode, setPathEdgeCurve, reversePath, breakPath, joinPaths, offsetContour, type NodeMode, type Point } from '@aether/sketch';
 import { useState } from 'react';
 import type { DrawingPath } from './document';
@@ -20,7 +20,7 @@ export function VectorInspector({ contour: contourIndex, paths, node, disabled, 
   const position = handle ?? (index !== undefined ? p?.points[index] : undefined);
   const map = (f: (p: Point) => Point) => onReplace(paths.map(p => ({ ...p, ...transformPath(p, f) })));
   return <section className="sketch-vector-inspector" aria-label="Vector editing">
-    <strong>{paths.length ? `${paths.length} selected` : 'Vector editing'}</strong>
+    <InspectorSection title={paths.length ? `${paths.length} selected` : 'Vector editing'}>
     {p && <fieldset disabled={disabled}><legend>Path</legend>
       {index !== undefined && <>
         {position && ([0, 1] as const).map(axis => {
@@ -75,5 +75,5 @@ export function VectorInspector({ contour: contourIndex, paths, node, disabled, 
     <FieldRow label="Snap distance"><NumberField aria-label="Snap distance" value={snap.distancePx} min={1} max={30} unit="px" onCommit={distancePx => onSnap({ ...snap, distancePx })} /></FieldRow>
     <p>Anchors, midpoints, centers and alignment. Alt temporarily bypasses snapping.</p>
     </details>
-  </section>;
+  </InspectorSection></section>;
 }

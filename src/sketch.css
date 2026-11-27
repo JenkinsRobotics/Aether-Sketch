@@ -11,7 +11,6 @@ html, body, #root { height: 100%; margin: 0; }
 .sketch-artboard { filter: drop-shadow(0 1px 3px rgb(0 0 0 / .18)); }
 .sketch-artboard-name { fill: var(--aether-color-text-muted); font-family: var(--aether-font-family); }
 .sketch-artboard-current { stroke: var(--aether-color-accent); stroke-width: 1.5; }
-.sketch-board-inspector { display: flex; flex-direction: column; gap: 8px; padding: 0 0 10px; margin-bottom: 8px; border-bottom: 1px solid var(--aether-color-border); }
 .sketch-selection, .sketch-draft { stroke: var(--aether-color-accent); stroke-width: 1.5; }
 .sketch-selection { stroke-dasharray: 5 3; }
 .sketch-nodes, .sketch-tangent { stroke: var(--aether-color-accent); fill: var(--aether-color-bg-panel); stroke-width: 1; }
@@ -19,7 +18,7 @@ html, body, #root { height: 100%; margin: 0; }
 .sketch-nodes circle, .sketch-nodes rect { cursor: move; }
 .sketch-document-name { padding-left: 14px; margin-left: 6px; border-left: 1px solid var(--aether-color-border); color: var(--aether-color-text-dim); }
 .sketch-properties { min-width: 0; }
-.sketch-vector-inspector { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid var(--aether-color-border); }
+.sketch-vector-inspector { min-width: 0; }
 .sketch-vector-inspector fieldset { display: flex; flex-direction: column; gap: 4px; min-width: 0; border: 0; border-top: 1px solid var(--aether-color-border); padding: 8px 0 0; margin: 6px 0 0; }
 .sketch-vector-inspector legend { padding: 0 8px 0 0; font-weight: 600; }
 .sketch-vector-inspector p { line-height: 1.5; color: var(--aether-color-text-dim); margin: 0; }
@@ -66,7 +65,6 @@ html, body, #root { height: 100%; margin: 0; }
 @keyframes sketch-ants { to { stroke-dashoffset: -8; } }
 @media (prefers-reduced-motion: reduce) { .sketch-ants .sketch-ants-march { animation: none; } }
 .sketch-eraser-preview { fill: var(--aether-color-accent); fill-opacity: .25; stroke: var(--aether-color-accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.sketch-layer-settings { display: grid; gap: 8px; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--aether-color-border); }
 /* Drawing guides: thin accent lines, round handles that drag. Lines ignore the pointer so strokes pass through them. */
 .sketch-guides line, .sketch-guides ellipse, .sketch-guides path { stroke: var(--aether-color-accent); stroke-width: 1; stroke-dasharray: 6 4; fill: none; pointer-events: none; }
 .sketch-guides .sketch-guide-fan { stroke-opacity: .25; stroke-dasharray: none; }
@@ -82,6 +80,5 @@ html, body, #root { height: 100%; margin: 0; }
 .sketch-brush-preset svg, .sketch-brush-properties > svg { width: 100%; height: 28px; overflow: visible; }
 .sketch-brush-properties { display: grid; gap: 8px; }
 .sketch-brush-properties > svg { background: #fff; border-radius: 6px; height: 40px; }
-.sketch-colour-panel, .sketch-guide-settings { display: grid; gap: 8px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--aether-color-border); }
 .sketch-guide-hint { margin: 0; font-size: .85em; color: var(--aether-color-text-muted); }
 .sketch-layer-footer { display: flex; justify-content: flex-end; padding: 4px 6px; border-top: 1px solid var(--aether-color-border); }

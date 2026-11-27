@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, FieldRow, SelectField, TextField } from '@aether/ui';
+import { Button, FieldRow, SelectField, TextField, InspectorSection } from '@aether/ui';
 import type { DrawingPath, Layer, SketchDocument } from './document';
 import { deleteSymbol, detachInstances, detachedPaths, makeSymbol, newInstance, redefineSymbol } from './symbols';
 
@@ -15,7 +15,7 @@ export function SymbolPanel({ doc, layer, selected, disabled, centre, commit, on
   const current = symbols.find(s => s.id === instances[0]?.symbolID) ?? symbols.find(s => s.id === chosenID) ?? symbols[0];
   const used = current ? doc.layers.reduce((n, l) => n + l.paths.filter(p => p.symbolID === current.id).length, 0) : 0;
   const ids = selected.map(p => p.id), vector = layer.kind !== 'pixel' && !disabled;
-  return <div className="sketch-guide-settings"><strong>Symbols</strong>
+  return <InspectorSection title="Symbols">
     <Button disabled={!vector || !plain.length} onClick={() => {
       const made = { symbol: crypto.randomUUID(), instance: crypto.randomUUID() }, next = makeSymbol(doc, layer.id, ids, `Symbol ${symbols.length + 1}`, made);
       if (next) { commit(() => next); setChosenID(made.symbol); onSelect([made.instance]); }
@@ -32,5 +32,5 @@ export function SymbolPanel({ doc, layer, selected, disabled, centre, commit, on
       <Button disabled={disabled} onClick={() => { commit(d => deleteSymbol(d, current.id)); onSelect([]); }}>Delete this symbol</Button>
       <p className="sketch-guide-hint">To change a symbol: place an editable copy, edit it, select it and choose Redraw. Deleting a symbol leaves its copies as plain paths.</p>
     </>}
-  </div>;
+  </InspectorSection>;
 }
